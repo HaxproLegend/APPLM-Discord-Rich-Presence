@@ -78,6 +78,19 @@ The first time the script queries Music, macOS may ask whether Terminal, Python,
 
 **System Settings → Privacy & Security → Automation**
 
+## Build a double-clickable macOS app
+
+Generate the icon and build a background `.app` bundle:
+
+```bash
+chmod +x create_icon.sh build_app.sh
+./create_icon.sh
+./build_app.sh
+open "dist/Apple Music Discord RPC.app"
+```
+
+The built app launches without a Terminal window and runs the Rich Presence bridge in the background. Before building, create your local `config.json` from `config.example.json`. The generated `dist/` app is local and should not be committed; each user should build it on their own Mac.
+
 ## Troubleshooting
 
 ### Nothing appears in Discord

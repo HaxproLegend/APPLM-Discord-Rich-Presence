@@ -2,3 +2,6 @@ config.json
 __pycache__/
 .venv/
 .DS_Store
+build/
+dist/
+assets/apple-music.icns
