@@ -2,7 +2,7 @@ import subprocess
 import sys
 import time
 
-from pypresence import Presence
+from pypresence import ActivityType, Presence
 
 
 APPLE_MUSIC_SCRIPT = r'''tell application "Music"
@@ -46,7 +46,7 @@ def main():
                 if signature != last_signature:
                     start = int(time.time() - position)
                     rpc.update(
-                        activity_type=2,
+                        activity_type=ActivityType.LISTENING,
                         details=title[:128],
                         state=f"{artist} • {album}"[:128],
                         start=start,
