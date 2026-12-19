@@ -1,10 +1,12 @@
 # APPLM Discord Rich Presence
 
+<img src="assets/apple-music-icon-1024.png" alt="Apple Music Discord Rich Presence icon" width="160">
+
 A lightweight local macOS tool that shows the song currently playing in Apple Music as your Discord Rich Presence.
 
 ## Demo
 
-![Apple Music track displayed in Discord Rich Presence](docs/demo-rich-presence.png)
+![Apple Music track displayed in Discord Rich Presence](docs/demo-rich-presence-latest.png)
 
 The activity shows the current track, artist, album, Apple Music artwork, and elapsed/remaining playback time.
 
