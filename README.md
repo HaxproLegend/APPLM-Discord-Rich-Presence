@@ -4,6 +4,12 @@
 
 A lightweight local macOS tool that shows the song currently playing in Apple Music as your Discord Rich Presence.
 
+## Demo
+
+![Apple Music track displayed in Discord Rich Presence](docs/demo-rich-presence.png)
+
+The activity shows the current track, artist, album, Apple Music artwork, and elapsed/remaining playback time.
+
 ## What it does
 
 - Reads the current Apple Music track locally using macOS AppleScript.
