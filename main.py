@@ -36,7 +36,6 @@ def main():
     if not client_id:
         raise SystemExit("Add discord_client_id to config.json or run: python main.py DISCORD_APPLICATION_ID")
     rpc = Presence(client_id)
-    rpc.connect()
     last_signature = None
     try:
         while True:
@@ -44,22 +43,29 @@ def main():
             if track is None or track[-1] != "playing":
                 signature = None
                 if signature != last_signature:
-                    rpc.clear()
+                    try:
+                        rpc.clear()
+                    except Exception:
+                        rpc = Presence(client_id)
+                        try:
+                            rpc.connect()
+                        except Exception:
+                            pass
                     last_signature = signature
             else:
                 title, artist, album, duration, position, _ = track
                 signature = (title, artist, album, int(position / 5))
                 if signature != last_signature:
                     start = int(time.time() - position)
-                    rpc.update(
-                        activity_type=ActivityType.LISTENING,
-                        details=title[:128],
-                        state=f"{artist} • {album}"[:128],
-                        start=start,
-                        end=start + int(duration),
-                        large_text="Apple Music",
-                        buttons=[{"label": "Open Apple Music", "url": "https://music.apple.com/"}],
-                    )
+                    try:
+                        rpc.update(activity_type=ActivityType.LISTENING, details=title[:128], state=f"{artist} • {album}"[:128], start=start, end=start + int(duration), large_text="Apple Music", buttons=[{"label": "Open Apple Music", "url": "https://music.apple.com/"}])
+                    except Exception:
+                        rpc = Presence(client_id)
+                        try:
+                            rpc.connect()
+                            rpc.update(activity_type=ActivityType.LISTENING, details=title[:128], state=f"{artist} • {album}"[:128], start=start, end=start + int(duration), large_text="Apple Music", buttons=[{"label": "Open Apple Music", "url": "https://music.apple.com/"}])
+                        except Exception:
+                            pass
                     last_signature = signature
             time.sleep(5)
     except KeyboardInterrupt:
