@@ -52,6 +52,22 @@ Run the application with your Discord application ID:
 python main.py YOUR_DISCORD_APPLICATION_ID
 ```
 
+### One-time local configuration
+
+For a smoother setup, copy the example configuration and replace the placeholder with your Discord Application ID:
+
+```bash
+cp config.example.json config.json
+```
+
+`config.json` is ignored by Git, so your local ID stays on your machine. After that, run:
+
+```bash
+python main.py
+```
+
+You may use your existing application ID, or users can create their own Discord application and put its ID in their local `config.json`. The Application ID is public, but local configuration avoids forcing every user to share one application identity.
+
 If the project entry point is configured as a module instead, use:
 
 ```bash

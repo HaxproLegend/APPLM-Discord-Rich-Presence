@@ -1,6 +1,8 @@
 import subprocess
 import sys
 import time
+import json
+from pathlib import Path
 
 from pypresence import ActivityType, Presence
 
@@ -27,9 +29,13 @@ def current_track():
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python main.py DISCORD_APPLICATION_ID")
-    rpc = Presence(sys.argv[1])
+    client_id = sys.argv[1] if len(sys.argv) == 2 else None
+    config_path = Path(__file__).with_name("config.json")
+    if client_id is None and config_path.exists():
+        client_id = json.loads(config_path.read_text()).get("discord_client_id")
+    if not client_id:
+        raise SystemExit("Add discord_client_id to config.json or run: python main.py DISCORD_APPLICATION_ID")
+    rpc = Presence(client_id)
     rpc.connect()
     last_signature = None
     try:
