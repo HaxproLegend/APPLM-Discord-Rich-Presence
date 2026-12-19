@@ -1,2 +1,94 @@
-# APPLM-Discord-Rich-Presence
-A Discord rich presence local tool to show your currently playing music on apple music in Discord!
+# APPLM Discord Rich Presence
+
+![Apple Music Discord Rich Presence icon](assets/apple-music-icon-1024.png)
+
+A lightweight local macOS tool that shows the song currently playing in Apple Music as your Discord Rich Presence.
+
+## What it does
+
+- Reads the current Apple Music track locally using macOS AppleScript.
+- Publishes the title, artist, album, and playback progress to Discord.
+- Clears the activity when Apple Music is paused or no track is available.
+- Uses Discord's local RPC connection; your music and credentials are not sent to a remote server.
+
+## Requirements
+
+- macOS with Apple Music installed
+- Discord desktop app installed and running
+- Python 3.9 or newer
+- A Discord application ID
+
+## Create a Discord application
+
+1. Open the [Discord Developer Portal](https://discord.com/developers/applications).
+2. Select **New Application** and give it a name, for example `Apple Music`.
+3. Copy the **Application ID** from **General Information**.
+4. Keep Discord open while running the tool.
+
+No bot token is required. This project uses Discord Rich Presence over the local Discord IPC socket.
+
+## Install and run
+
+Clone the repository, create a virtual environment, and install the dependencies:
+
+```bash
+git clone https://github.com/HaxproLegend/APPLM-Discord-Rich-Presence.git
+cd APPLM-Discord-Rich-Presence
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Run the application with your Discord application ID:
+
+```bash
+python main.py YOUR_DISCORD_APPLICATION_ID
+```
+
+If the project entry point is configured as a module instead, use:
+
+```bash
+python -m apple_music_discord_rpc --client-id YOUR_DISCORD_APPLICATION_ID
+```
+
+## macOS permission
+
+The first time the script queries Music, macOS may ask whether Terminal, Python, or your IDE can control Music. Select **Allow**. You can manage this later at:
+
+**System Settings → Privacy & Security → Automation**
+
+## Troubleshooting
+
+### Nothing appears in Discord
+
+- Make sure the Discord desktop app is open, not only Discord in a browser.
+- Confirm that the application ID is correct.
+- Make sure Apple Music is playing a track.
+- Restart Discord and run the script again.
+
+### macOS says the app cannot control Music
+
+Open **System Settings → Privacy & Security → Automation** and allow the terminal or Python process to control Music.
+
+### Artwork is not shown
+
+Discord Rich Presence artwork normally requires an image asset configured in the Discord Developer Portal. Add an asset under **Rich Presence → Art Assets**, then reference its asset key in the activity update code.
+
+## Project structure
+
+```text
+.
+├── assets/                 # Project artwork
+├── main.py                 # Local application entry point
+├── requirements.txt        # Python dependencies
+└── README.md
+```
+
+## Privacy and scope
+
+This is a local integration. It reads playback metadata from Apple Music and sends presence metadata to the Discord desktop client through its local RPC interface. It does not download, copy, or redistribute audio.
+
+## License
+
+Add a license file before distributing the project. MIT is a reasonable choice for a small open-source utility.
